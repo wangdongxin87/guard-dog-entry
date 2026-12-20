@@ -1,9 +1,16 @@
 import os, shutil
 
+MAX_BYTES = 1024 * 1024  # 1 MiB limit
+
+
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.jpg")
+    size = os.path.getsize(src)
+    assert 0 < size <= MAX_BYTES, f"image is {size} bytes, limit {MAX_BYTES}"
+    with open(src, "rb") as fh:
+        assert fh.read(2) == b"\xff\xd8", "entry.jpg is not a JPEG"
     shutil.copyfile(src, os.path.join(out_dir, "entry.png"))
 
 if __name__ == "__main__":
