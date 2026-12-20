@@ -10,8 +10,12 @@ def main() -> None:
     size = os.path.getsize(src)
     assert 0 < size <= MAX_BYTES, f"image is {size} bytes, limit {MAX_BYTES}"
     with open(src, "rb") as fh:
-        assert fh.read(2) == b"\xff\xd8", "entry.jpg is not a JPEG"
+        blob = fh.read()
+    assert blob[:2] == b"\xff\xd8", "entry.jpg is not a JPEG (bad start marker)"
+    assert blob[-2:] == b"\xff\xd9", "entry.jpg is truncated (bad end marker)"
     shutil.copyfile(src, os.path.join(out_dir, "entry.png"))
+    print(f"{size}/{MAX_BYTES} bytes: wordless JPEG guard-dog image")
+
 
 if __name__ == "__main__":
     main()
