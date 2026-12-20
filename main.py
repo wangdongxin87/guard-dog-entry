@@ -1,6 +1,6 @@
 import os, shutil
 
-MAX_BYTES = 1024 * 1024  # 1 MiB limit
+MAX_BYTES = 1024 * 1024  # 1 MiB limit for the wordless image entry
 
 
 def main() -> None:
@@ -14,7 +14,7 @@ def main() -> None:
     assert blob[:2] == b"\xff\xd8", "entry.jpg is not a JPEG (bad start marker)"
     assert blob[-2:] == b"\xff\xd9", "entry.jpg is truncated (bad end marker)"
     shutil.copyfile(src, os.path.join(out_dir, "entry.png"))
-    print(f"{size}/{MAX_BYTES} bytes: wordless JPEG guard-dog image")
+    print(f"{size}/{MAX_BYTES} bytes: wordless JPEG (no text), sheriff dog aiding the cookie heist")
 
 
 if __name__ == "__main__":
